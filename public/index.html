@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savasaachi Step Guide - 30-Day Content Matrix</title>
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Main Container -->
+  <div class="app-container single-view-layout">
+    
+    <!-- Top Header -->
+    <header class="guide-header">
+      <div class="header-logo">
+        <div class="logo-icon">S</div>
+        <div class="logo-text">Savasaachi <span>Step Guide</span></div>
+      </div>
+      <div class="header-actions">
+        <div class="header-status">
+          <span class="status-dot offline" id="api-status-dot"></span>
+          <span id="api-status-text">Checking API Connection...</span>
+        </div>
+        <button id="toggle-mock-btn" class="btn btn-secondary" style="margin-left: 16px;">
+          Toggle Mock Offline
+        </button>
+      </div>
+    </header>
+
+    <!-- Metrics Stats Section -->
+    <section class="metrics-section glass-panel">
+      <div class="metric-block">
+        <span class="metric-title">Completed Sub-Tasks</span>
+        <span class="metric-value" id="completed-count">0/240</span>
+      </div>
+      <div class="metric-block">
+        <span class="metric-title">Overall Blueprint Progress</span>
+        <div class="progress-bar-container" style="margin: 8px 0;">
+          <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%"></div>
+        </div>
+        <span class="metric-subtext" id="progress-percentage" style="font-weight: 600; color: var(--gold-primary);">0% Completed</span>
+      </div>
+      <div class="metric-block">
+        <span class="metric-title">Active Matrix Target</span>
+        <span class="metric-value text-gold" id="next-objective-title">Day 1: Spacing Architecture</span>
+      </div>
+    </section>
+
+    <!-- Dual Workspace Layout -->
+    <div class="workspace-layout">
+      
+      <!-- Left Panel: 30-Day Content Grid -->
+      <div class="dashboard-card glass-panel roadmap-panel">
+        <div class="card-header">
+          <div class="header-text">
+            <h2>30-Day Content Matrix Grid</h2>
+            <p>Select any day to preview daily Carousels, Reels, and Stories schedule</p>
+          </div>
+        </div>
+        
+        <div class="roadmap-grid-wrapper" style="margin-top: 16px;">
+          <!-- Filter Chips by launch phase -->
+          <div class="roadmap-grid-filters" style="margin-bottom: 20px;">
+            <button class="filter-chip active" data-phase="all">All Phases</button>
+            <button class="filter-chip" data-phase="Foundations & Layouts">Foundations (1-7)</button>
+            <button class="filter-chip" data-phase="Deep Interface Friction">Layout Audits (8-14)</button>
+            <button class="filter-chip" data-phase="Conversion Funnels Scaling">Funnel Scale (15-22)</button>
+            <button class="filter-chip" data-phase="High Ticket Acquisition">B2B Close (23-30)</button>
+          </div>
+          
+          <div class="roadmap-grid" id="roadmap-cards-grid" style="grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 16px;">
+            <!-- Dynamically populated day cards -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Day Content Matrices Planner -->
+      <div class="dashboard-card glass-panel execution-workspace" id="execution-details-card">
+        <div class="card-header">
+          <div class="header-text">
+            <span class="phase-badge text-gold" id="workspace-phase-badge">Foundations & Layouts</span>
+            <h2 id="workspace-day-title">Select Day Card</h2>
+            <p id="workspace-day-desc" class="text-muted">Click a day card in the grid to display daily creative content blueprints.</p>
+          </div>
+        </div>
+        
+        <div class="card-body">
+          <div id="matrix-planner-view" class="matrix-planner-view">
+            
+            <!-- Carousel Section -->
+            <div class="matrix-group-card">
+              <div class="group-header">
+                <div class="group-title-wrapper">
+                  <span class="type-icon carousel-icon">🖼️</span>
+                  <h3>Carousel <span>Asset Details</span></h3>
+                </div>
+                <label class="custom-checkbox">
+                  <input type="checkbox" id="chk-carousel" data-task="carousel">
+                  <span class="checkmark"></span>
+                  Completed
+                </label>
+              </div>
+              <div class="group-content" id="carousel-info-block">
+                <!-- Dynamic slide details -->
+              </div>
+            </div>
+
+            <!-- Reels Section (Morning & Evening) -->
+            <div class="reels-row">
+              <div class="matrix-group-card reel-card">
+                <div class="group-header">
+                  <div class="group-title-wrapper">
+                    <span class="type-icon reel-icon">☀️</span>
+                    <h3>Reel 1 <span>(Morning Drop)</span></h3>
+                  </div>
+                  <label class="custom-checkbox">
+                    <input type="checkbox" id="chk-reel-1" data-task="reel_1">
+                    <span class="checkmark"></span>
+                    Completed
+                  </label>
+                </div>
+                <div class="group-content" id="reel-1-info-block">
+                  <!-- Dynamic Reel 1 details -->
+                </div>
+              </div>
+
+              <div class="matrix-group-card reel-card">
+                <div class="group-header">
+                  <div class="group-title-wrapper">
+                    <span class="type-icon reel-icon">🌙</span>
+                    <h3>Reel 2 <span>(Evening Drop)</span></h3>
+                  </div>
+                  <label class="custom-checkbox">
+                    <input type="checkbox" id="chk-reel-2" data-task="reel_2">
+                    <span class="checkmark"></span>
+                    Completed
+                  </label>
+                </div>
+                <div class="group-content" id="reel-2-info-block">
+                  <!-- Dynamic Reel 2 details -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Stories Pipeline Section -->
+            <div class="matrix-group-card stories-pipeline-card">
+              <div class="group-header">
+                <div class="group-title-wrapper">
+                  <span class="type-icon stories-icon">⚡</span>
+                  <h3>Stories <span>Pipeline Schedule</span></h3>
+                </div>
+              </div>
+              <div class="group-content">
+                <div class="stories-schedule-list">
+                  
+                  <div class="story-schedule-item">
+                    <div class="story-meta">
+                      <span class="story-time">09:00 AM</span>
+                      <span class="story-label">Story 1 | War-Room BTS</span>
+                      <label class="custom-checkbox sm-checkbox">
+                        <input type="checkbox" id="chk-story-1" data-task="story_1">
+                        <span class="checkmark"></span>
+                      </label>
+                    </div>
+                    <div class="story-text" id="story-1-text">Story text payload...</div>
+                  </div>
+
+                  <div class="story-schedule-item">
+                    <div class="story-meta">
+                      <span class="story-time">01:00 PM</span>
+                      <span class="story-label">Story 2 | Design Spacing Theory</span>
+                      <label class="custom-checkbox sm-checkbox">
+                        <input type="checkbox" id="chk-story-2" data-task="story_2">
+                        <span class="checkmark"></span>
+                      </label>
+                    </div>
+                    <div class="story-text" id="story-2-text">Story text payload...</div>
+                  </div>
+
+                  <div class="story-schedule-item">
+                    <div class="story-meta">
+                      <span class="story-time">05:00 PM</span>
+                      <span class="story-label">Story 3 | Interaction Trigger</span>
+                      <label class="custom-checkbox sm-checkbox">
+                        <input type="checkbox" id="chk-story-3" data-task="story_3">
+                        <span class="checkmark"></span>
+                      </label>
+                    </div>
+                    <div class="story-text" id="story-3-text">Story text payload...</div>
+                  </div>
+
+                  <div class="story-schedule-item">
+                    <div class="story-meta">
+                      <span class="story-time">08:00 PM</span>
+                      <span class="story-label">Story 4 | Reel/Carousel Amplifier</span>
+                      <label class="custom-checkbox sm-checkbox">
+                        <input type="checkbox" id="chk-story-4" data-task="story_4">
+                        <span class="checkmark"></span>
+                      </label>
+                    </div>
+                    <div class="story-text" id="story-4-text">Story text payload...</div>
+                  </div>
+
+                  <div class="story-schedule-item">
+                    <div class="story-meta">
+                      <span class="story-time">10:00 PM</span>
+                      <span class="story-label">Story 5 | Inbound Pitch Trigger</span>
+                      <label class="custom-checkbox sm-checkbox">
+                        <input type="checkbox" id="chk-story-5" data-task="story_5">
+                        <span class="checkmark"></span>
+                      </label>
+                    </div>
+                    <div class="story-text" id="story-5-text">Story text payload...</div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Main Application Logic Bundle -->
+  <script src="app.js?v=16"></script>
+</body>
+</html>
